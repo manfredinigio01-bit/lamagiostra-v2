@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import CestiNatale from './CestiNatale';
+import MenuNatale from './MenuNatale';
 import { cestiNataleVisibili } from '../data/cesti';
 import PanettoniNatale from './PanettoniNatale';
 import ChiamaMenu from './ChiamaMenu';
@@ -93,6 +94,8 @@ export default function RicorrenzePage({ language }: Props) {
       </div>
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-16">
+
+        <MenuNatale language={language} />
 
         <CestiNatale language={language} />
 
