@@ -43,12 +43,12 @@ const META: Record<Exclude<Page, 'persona' | 'produttore' | 'racconto'>, { it: M
     it: {
       title: 'Ricorrenze: torte vegane, cesti regalo e gift card – La Magiostra, Cremona',
       description:
-        'Torte vegane su ordinazione, cesti di Natale con spedizione in tutta Italia, gift card: le idee di La Magiostra per le tue ricorrenze a Cremona.',
+        'Menù di Natale vegano su prenotazione, cesti di Natale spediti in tutta Italia, torte vegane e gift card: le idee di La Magiostra a Cremona.',
     },
     en: {
       title: 'Celebrations: vegan cakes, gift baskets and gift cards – La Magiostra, Cremona',
       description:
-        'Vegan birthday cakes to order, Christmas gift baskets shipped all over Italy, gift cards: made by La Magiostra in Cremona.',
+        'Vegan Christmas menu to pre-order, Christmas gift baskets shipped all over Italy, vegan cakes and gift cards: La Magiostra in Cremona.',
     },
   },
   racconti: {

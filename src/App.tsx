@@ -16,6 +16,7 @@ import ChiamaMenu from './components/ChiamaMenu';
 import Pagamenti from './components/Pagamenti';
 import Recensioni from './components/Recensioni';
 import CestiNataleHome from './components/CestiNataleHome';
+import MenuNataleHome from './components/MenuNataleHome';
 import RaccontiPage from './components/RaccontiPage';
 import RaccontoPage from './components/RaccontoPage';
 import { RACCONTI } from './data/racconti';
@@ -312,6 +313,8 @@ function App({ initialPath }: { initialPath?: string } = {}) {
                 </div>
               </div>
             </section>
+
+            <MenuNataleHome language={language} onOpen={() => navigate('ricorrenze', 'menu-natale')} />
 
             <CestiNataleHome language={language} onOpen={(sezione) => navigate('ricorrenze', sezione)} />
 
