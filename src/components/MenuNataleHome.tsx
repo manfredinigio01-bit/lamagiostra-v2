@@ -1,7 +1,8 @@
 import { CalendarClock, MessageCircle } from 'lucide-react';
-import { MENU_NATALE, MESSAGGIO_PRENOTA, euro, grafica, menuNataleVisibile, prenotazioniAperte } from '../data/menu-natale';
+import { MENU_NATALE, MESSAGGIO_PRENOTA, euro, menuNataleVisibile, prenotazioniAperte } from '../data/menu-natale';
 import { pathFor } from '../lib/routes';
 import { whatsappLink } from '../lib/company';
+import CaroselloNatale from './CaroselloNatale';
 
 interface Props {
   language: string;
@@ -92,19 +93,7 @@ export default function MenuNataleHome({ language, onOpen }: Props) {
             </div>
           </div>
 
-          <a href={href} onClick={apri} className="block max-w-sm w-full mx-auto" aria-label={it ? 'Vedi il menù di Natale completo' : 'See the full Christmas menu'}>
-            <img
-              src={grafica('menu-copertina', true)}
-              srcSet={`${grafica('menu-copertina', true)} 480w, ${grafica('menu-copertina')} 1080w`}
-              sizes="(min-width: 1024px) 384px, 90vw"
-              width={480}
-              height={600}
-              alt=""
-              loading="lazy"
-              decoding="async"
-              className="w-full h-auto rounded-xl ring-1 ring-white/20 shadow-2xl"
-            />
-          </a>
+          <CaroselloNatale language={language} />
         </div>
       </div>
     </section>

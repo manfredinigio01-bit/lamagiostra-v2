@@ -174,7 +174,7 @@ export default function MenuNatale({ language }: Props) {
         <h3 className="text-sm font-extrabold tracking-[0.15em] uppercase text-center mb-5" style={{ color: VERDE }}>
           {it ? 'Le nostre locandine di Natale' : 'Our Christmas posters'}
         </h3>
-        <ul className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3 sm:gap-4">
+        <ul className="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4 max-w-4xl mx-auto">
           {m.grafiche.map((g) => (
             <li key={g.file}>
               <a href={grafica(g.file)} target="_blank" rel="noopener noreferrer" className="block rounded-lg overflow-hidden ring-1 ring-[#1c4217]/15 hover:ring-[#1c4217]/50 transition-shadow">
