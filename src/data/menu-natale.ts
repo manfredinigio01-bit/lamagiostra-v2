@@ -31,14 +31,20 @@ export const MENU_NATALE = {
   /** Giorno del ritiro: dopo questa data il riquadro sparisce. */
   visibileFinoA: '2026-12-24',
   ritiroTesto: 'giovedì 24 dicembre',
-  ritiroOrario: '10:00–14:30',
+  ritiroOrario: '10:30–14:30',
   prezzoMenu: 58,
   /** Due menù completi con lo sconto del 15%. */
   prezzoDueMenu: 98.6,
   scontoDueMenu: 15,
-  /** Locandina (stessa grafica del post Facebook). */
-  locandina: '/natale/menu-natale-2026.webp',
-  locandinaPiccola: '/natale/menu-natale-2026-640.webp',
+  /** Le 6 grafiche del carosello social (1080×1350), con la versione piccola "-480". */
+  grafiche: [
+    { file: 'menu-copertina', alt: "Menù di Natale – Sapori sotto l'albero: ordini entro il 19 dicembre, ritiro il 24 dicembre 10.30–14.30" },
+    { file: 'menu-piatti', alt: 'Il menù di Natale: antipasti, primi, secondi, contorno e dolci con i prezzi' },
+    { file: 'menu-come-ordinare', alt: 'Come ordinare il menù di Natale: prezzi, date di ordine e ritiro' },
+    { file: 'fuori-copertina', alt: 'Fuori menù di Natale: oltre a quello che trovate come sempre nel banco' },
+    { file: 'fuori-piatti', alt: 'I fuori menù di Natale con i prezzi all’etto' },
+    { file: 'fuori-come-ordinare', alt: 'Come ordinare i fuori menù: date di ordine e ritiro' },
+  ],
   intro:
     'Laura, Nicola e Giovanni, la cucina della Magiostra, vi propongono i piatti più buoni delle Feste. Tutto il menù è vegano, preparato nel nostro laboratorio con le verdure d’inverno dei nostri produttori.',
   intolleranze: 'Intolleranze? Possiamo sostituire alcuni piatti: chiedici quando prenoti.',
@@ -105,13 +111,16 @@ export const MENU_NATALE = {
       ],
     },
   ] as Portata[],
+  fuoriMenuIntro: 'Oltre a quello che troverete come sempre nel banco.',
   fuoriMenu: [
     { nome: 'Insalata capricciosa', prezzoEtto: 2.4 },
     { nome: 'Insalata russa', prezzoEtto: 2.4 },
-    { nome: 'Lasagne vegane', prezzoEtto: 2.5 },
     { nome: 'Pizza di scarola', prezzoEtto: 2.6 },
-    { nome: 'Torta salata con la cotognata', nota: 'vegetariana, contiene formaggio', prezzoEtto: 3 },
-    { nome: 'Treccione di Natale', nota: 'con canditi e frutta secca', prezzoEtto: 3 },
+    { nome: 'Strudel salato zucca e funghi', prezzoEtto: 3 },
+    { nome: 'Lasagne vegane', prezzoEtto: 2.5 },
+    { nome: 'Torta salata con la cotognata', nota: 'ripiena di cotognata e gorgonzola (vegetariana)', prezzoEtto: 3 },
+    { nome: 'Purè di patate', prezzoEtto: 2.5 },
+    { nome: 'Treccione di Natale', nota: 'soffice lievitato farcito con frutta secca e canditi', prezzoEtto: 3 },
   ] as FuoriMenu[],
 };
 
@@ -124,6 +133,9 @@ export function menuNataleVisibile(oggi = new Date()): boolean {
 export function prenotazioniAperte(oggi = new Date()): boolean {
   return oggi <= new Date(`${MENU_NATALE.ordiniEntro}T23:59:59`);
 }
+
+/** Percorso di una grafica: grande (1080 px) o piccola (480 px). */
+export const grafica = (file: string, piccola = false) => `/natale/${file}${piccola ? '-480' : ''}.webp`;
 
 /** Prezzo all'italiana: 5 → "5,00", 98.6 → "98,60". */
 export const euro = (n: number) => n.toFixed(2).replace('.', ',');
