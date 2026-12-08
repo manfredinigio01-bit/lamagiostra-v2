@@ -17,6 +17,7 @@ import Pagamenti from './components/Pagamenti';
 import Recensioni from './components/Recensioni';
 import CestiNataleHome from './components/CestiNataleHome';
 import MenuNataleHome from './components/MenuNataleHome';
+import DoveSiamo from './components/DoveSiamo';
 import RaccontiPage from './components/RaccontiPage';
 import RaccontoPage from './components/RaccontoPage';
 import { RACCONTI } from './data/racconti';
@@ -458,19 +459,7 @@ function App({ initialPath }: { initialPath?: string } = {}) {
                 <div className="mb-8 sm:mb-12">
                   <h2 className="text-3xl sm:text-4xl font-bold text-emerald-900 mb-3">{t.visitUs}</h2>
                 </div>
-                <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6 mb-8">
-                  <div className="bg-cream border border-emerald-900/10 p-6 rounded-2xl">
-                    <MapPin className="w-6 h-6 mb-3 text-emerald-700" />
-                    <h3 className="text-lg font-bold text-emerald-900 mb-2">{t.location}</h3>
-                    <a
-                      href={COMPANY.mapsUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="text-stone-700 hover:text-emerald-800 transition-colors underline decoration-emerald-300 underline-offset-2"
-                    >
-                      La Magiostra<br />Via Grado 1<br />26100 Cremona, Italy
-                    </a>
-                  </div>
+                <div className="grid md:grid-cols-2 gap-4 sm:gap-6 mb-8">
                   <div className="bg-cream border border-emerald-900/10 p-6 rounded-2xl">
                     <Phone className="w-6 h-6 mb-3 text-emerald-700" />
                     <h3 className="text-lg font-bold text-emerald-900 mb-2">{t.phone}</h3>
@@ -483,15 +472,6 @@ function App({ initialPath }: { initialPath?: string } = {}) {
                     <Mail className="w-6 h-6 mb-3 text-emerald-700" />
                     <h3 className="text-lg font-bold text-emerald-900 mb-2">{t.email}</h3>
                     <a href={`mailto:${COMPANY.email}`} className="text-stone-700 hover:text-emerald-800 transition-colors break-all">{COMPANY.email}</a>
-                  </div>
-                  <div className="bg-cream border border-emerald-900/10 p-6 rounded-2xl">
-                    <Clock className="w-6 h-6 mb-3 text-emerald-700" />
-                    <h3 className="text-lg font-bold text-emerald-900 mb-2">{t.hours}</h3>
-                    <div className="space-y-1 text-stone-700 text-sm">
-                      <p><span className="font-semibold">{t.tuesdayFriday}</span> {COMPANY.hours.tueFri}</p>
-                      <p><span className="font-semibold">{t.saturday}</span> {COMPANY.hours.sat}</p>
-                      <p>{t.closedSunday}</p>
-                    </div>
                   </div>
                 </div>
                 <Pagamenti language={language} className="mb-8" />
@@ -545,6 +525,8 @@ function App({ initialPath }: { initialPath?: string } = {}) {
         onLanguageChange={setLanguage}
       />
       <main id="main">{renderPage()}</main>
+      {/* "Come arrivare" in breve in fondo a tutte le pagine (tranne quella dedicata). */}
+      {page !== 'dove' && <DoveSiamo language={language} />}
       <Footer language={language} tagline={t.pioneering} onNavigate={navigate} />
       <BenvenutoQr language={language} />
     </div>

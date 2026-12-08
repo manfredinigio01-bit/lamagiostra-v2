@@ -1,6 +1,6 @@
 import { Bike, Car, Clock, Footprints, MapPin, MessageCircle, Navigation, Phone } from 'lucide-react';
 import type { ReactNode } from 'react';
-import type { Testo } from '../data/team';
+import { APPLE_MAPS, GOOGLE_NAVIGATORE, INDICAZIONI, INDIRIZZO, type Mezzo } from '../data/come-arrivare';
 import { IS_PROVA } from '../lib/ambiente';
 import { COMPANY, whatsappLink } from '../lib/company';
 import Pagamenti from './Pagamenti';
@@ -9,42 +9,13 @@ interface Props {
   language: string;
 }
 
-const indirizzo = `${COMPANY.street}, ${COMPANY.postalCode} ${COMPANY.city}`;
-const query = encodeURIComponent(`La Magiostra, ${indirizzo}`);
-const APPLE_MAPS = `https://maps.apple.com/?q=${query}`;
-const GOOGLE_NAVIGATORE = `https://www.google.com/maps/dir/?api=1&destination=${query}`;
+const indirizzo = INDIRIZZO;
 
-// Indicazioni pratiche: compaiono sul sito vero solo quando il testo è scritto.
-// Sul sito di prova le voci vuote sono segnalate come "da completare".
-const INDICAZIONI: { icona: ReactNode; titolo: Testo; testo?: Testo; suggerimento: string }[] = [
-  {
-    icona: <Car className="w-6 h-6 text-emerald-700" />,
-    titolo: { it: 'In auto', en: 'By car' },
-    testo: {
-      it: 'Facilmente raggiungibile in auto da Via Dante o Via Ghinaglia: parcheggia in Piazza Castello ed entra a trovarci.',
-      en: 'Easy to reach by car from Via Dante or Via Ghinaglia: park in Piazza Castello and come in.',
-    },
-    suggerimento: 'Come arrivare in auto e dove parcheggiare.',
-  },
-  {
-    icona: <Footprints className="w-6 h-6 text-emerald-700" />,
-    titolo: { it: 'A piedi', en: 'On foot' },
-    testo: {
-      it: 'A soli 15 minuti a piedi da Piazza del Duomo.',
-      en: 'Just a 15-minute walk from Piazza del Duomo.',
-    },
-    suggerimento: 'Quanto dista dal centro.',
-  },
-  {
-    icona: <Bike className="w-6 h-6 text-emerald-700" />,
-    titolo: { it: 'In bicicletta', en: 'By bike' },
-    testo: {
-      it: 'A soli 5 minuti dal centro: troverete spazio per lasciare la vostra bici ed entrare da noi.',
-      en: 'Just 5 minutes from the centre: you will find space to leave your bike and come in.',
-    },
-    suggerimento: 'Dove si può lasciare la bici.',
-  },
-];
+const ICONE: Record<Mezzo, ReactNode> = {
+  auto: <Car className="w-6 h-6 text-emerald-700" />,
+  piedi: <Footprints className="w-6 h-6 text-emerald-700" />,
+  bici: <Bike className="w-6 h-6 text-emerald-700" />,
+};
 
 export default function ComeArrivarePage({ language }: Props) {
   const it = language === 'it';
@@ -161,7 +132,7 @@ export default function ComeArrivarePage({ language }: Props) {
             {voci.map((v, i) => (
               <section key={i} className="bg-white rounded-2xl border border-stone-200 shadow-xs p-6">
                 <div className="flex items-center gap-3 mb-3">
-                  {v.icona}
+                  {ICONE[v.mezzo]}
                   <h2 className="font-bold text-emerald-900">{it ? v.titolo.it : v.titolo.en}</h2>
                 </div>
                 {v.testo ? (
