@@ -36,14 +36,12 @@ export const MENU_NATALE = {
   /** Due menù completi con lo sconto del 15%. */
   prezzoDueMenu: 98.6,
   scontoDueMenu: 15,
-  /** Le 6 grafiche del carosello social (1080×1350), con la versione piccola "-480". */
+  /** Le grafiche del carosello social (1080×1350, più la versione piccola "-480"), nell'ordine in cui si sfogliano. */
   grafiche: [
     { file: 'menu-copertina', alt: "Menù di Natale – Sapori sotto l'albero: ordini entro il 19 dicembre, ritiro il 24 dicembre 10.30–14.30" },
     { file: 'menu-piatti', alt: 'Il menù di Natale: antipasti, primi, secondi, contorno e dolci con i prezzi' },
-    { file: 'menu-come-ordinare', alt: 'Come ordinare il menù di Natale: prezzi, date di ordine e ritiro' },
-    { file: 'fuori-copertina', alt: 'Fuori menù di Natale: oltre a quello che trovate come sempre nel banco' },
     { file: 'fuori-piatti', alt: 'I fuori menù di Natale con i prezzi all’etto' },
-    { file: 'fuori-come-ordinare', alt: 'Come ordinare i fuori menù: date di ordine e ritiro' },
+    { file: 'menu-come-ordinare', alt: 'Come ordinare: prezzi, ordini entro sabato 19 dicembre, ritiro giovedì 24 dicembre 10.30–14.30' },
   ],
   intro:
     'Laura, Nicola e Giovanni, la cucina della Magiostra, vi propongono i piatti più buoni delle Feste. Tutto il menù è vegano, preparato nel nostro laboratorio con le verdure d’inverno dei nostri produttori.',
