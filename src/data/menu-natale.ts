@@ -117,8 +117,6 @@ export const MENU_NATALE = {
     { nome: 'Strudel salato zucca e funghi', prezzoEtto: 3 },
     { nome: 'Lasagne vegane', prezzoEtto: 2.5 },
     { nome: 'Torta salata con la cotognata', nota: 'ripiena di cotognata e gorgonzola (vegetariana)', prezzoEtto: 3 },
-    { nome: 'Purè di patate', prezzoEtto: 2.5 },
-    { nome: 'Treccione di Natale', nota: 'soffice lievitato farcito con frutta secca e canditi', prezzoEtto: 3 },
   ] as FuoriMenu[],
 };
 
