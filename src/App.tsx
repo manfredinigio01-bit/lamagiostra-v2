@@ -18,6 +18,7 @@ import Recensioni from './components/Recensioni';
 import CestiNataleHome from './components/CestiNataleHome';
 import MenuNataleHome from './components/MenuNataleHome';
 import DoveSiamo from './components/DoveSiamo';
+import PopupNatale from './components/PopupNatale';
 import RaccontiPage from './components/RaccontiPage';
 import RaccontoPage from './components/RaccontoPage';
 import { RACCONTI } from './data/racconti';
@@ -529,6 +530,7 @@ function App({ initialPath }: { initialPath?: string } = {}) {
       {page !== 'dove' && <DoveSiamo language={language} />}
       <Footer language={language} tagline={t.pioneering} onNavigate={navigate} />
       <BenvenutoQr language={language} />
+      {page !== 'ricorrenze' && <PopupNatale language={language} onOpen={() => navigate('ricorrenze', 'menu-natale')} />}
     </div>
   );
 }
