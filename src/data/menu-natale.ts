@@ -40,7 +40,7 @@ export const MENU_NATALE = {
   grafiche: [
     { file: 'menu-copertina', alt: "Menù di Natale – Sapori sotto l'albero: ordini entro il 19 dicembre, ritiro il 24 dicembre 10.30–14.30" },
     { file: 'menu-piatti', alt: 'Il menù di Natale: antipasti, primi, secondi, contorno e dolci con i prezzi' },
-    { file: 'fuori-piatti', alt: 'I fuori menù di Natale con i prezzi all’etto' },
+    { file: 'fuori-piatti-v2', alt: 'I fuori menù di Natale con i prezzi all’etto' },
     { file: 'menu-come-ordinare', alt: 'Come ordinare: prezzi, ordini entro sabato 19 dicembre, ritiro giovedì 24 dicembre 10.30–14.30' },
   ],
   intro:
