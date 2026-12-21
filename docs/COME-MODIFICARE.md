@@ -52,4 +52,4 @@ Non c'è un'area riservata e non servono password per il sito: serve solo l'acce
 
 ## Se apri una nuova sessione con Claude (o con uno sviluppatore)
 
-Digli di leggere prima `README.md`, `docs/PUBBLICAZIONE.md` e questo file: ogni sessione parte da zero e non ricorda le precedenti.
+Ogni sessione parte da zero e non ricorda le precedenti. Claude legge da solo `CLAUDE.md` (mappa del sito e regole): basta quello. Le guide (`README.md`, `docs/PUBBLICAZIONE.md` e questo file) vanno aperte solo se servono per la modifica da fare. Uno sviluppatore invece parta da `README.md` e da questo file.
