@@ -17,7 +17,8 @@ Guide complete (aprirle solo se servono): `docs/COME-MODIFICARE.md`, `docs/PUBBL
 | Pagine: I nostri classici, Ricorrenze, Racconti, Fornitori, Staff, Come arrivare, Magiostra | `src/components/<Nome>Page.tsx` |
 | Indirizzi delle pagine (/i-nostri-classici, /ricorrenze, /racconti, /fornitori, /staff, /come-arrivare, /magiostra, /privacy, /cookie, QR /benvenuto) | `src/lib/routes.ts` |
 | Racconti e ricette dei corsi | `src/data/racconti.ts`, `src/data/ricette-corsi.ts` (bozze visibili solo sulla v3: per pubblicarne una, aggiungere `copertina` e togliere `bozza: true`) |
-| Natale: cesti, menù, panettoni, popup, carosello | `src/data/cesti.ts`, `src/data/menu-natale.ts`, `src/components/*Natale*.tsx`, foto in `public/cesti/`, `public/natale/` |
+| Menù delle feste (Natale, Capodanno…): riquadro in home, sezione in Ricorrenze, popup, carosello, archivio dei menù passati | `src/data/menu-feste.ts` (un menù nuovo = copiarne uno e metterlo in cima a `MENU_FESTE`), `src/components/MenuFeste*.tsx`, `PopupFeste.tsx`, `CaroselloFeste.tsx`, `ArchivioMenuFeste.tsx`, grafiche in `public/<cartella>/` (1080×1350 + versione -480). Finché si può ordinare il menù è in home, in Ricorrenze e nel popup; chiusi gli ordini passa da solo nell'archivio |
+| Natale: cesti e panettoni | `src/data/cesti.ts`, `src/components/*Natale*.tsx`, foto in `public/cesti/` |
 | Allergeni, come arrivare | `src/data/allergeni.ts`, `src/data/come-arrivare.ts` |
 | Titoli e descrizioni per Google | `src/lib/seo.ts` |
 | Privacy e Cookie | `src/components/PrivacyPolicyPage.tsx`, `CookiePolicyPage.tsx` (dopo ogni modifica: farle rileggere a un professionista) |

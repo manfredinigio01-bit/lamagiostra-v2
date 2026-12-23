@@ -1,6 +1,8 @@
 import { useState } from 'react';
 import CestiNatale from './CestiNatale';
-import MenuNatale from './MenuNatale';
+import MenuFeste from './MenuFeste';
+import ArchivioMenuFeste from './ArchivioMenuFeste';
+import { menuAttivi } from '../data/menu-feste';
 import { cestiNataleVisibili } from '../data/cesti';
 import PanettoniNatale from './PanettoniNatale';
 import ChiamaMenu from './ChiamaMenu';
@@ -95,11 +97,15 @@ export default function RicorrenzePage({ language }: Props) {
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-16">
 
-        <MenuNatale language={language} />
+        {menuAttivi().map((m) => (
+          <MenuFeste key={m.id} language={language} menu={m} />
+        ))}
 
         <CestiNatale language={language} />
 
         <PanettoniNatale language={language} />
+
+        <ArchivioMenuFeste language={language} />
 
         <div className={`${cestiNataleVisibili() ? 'mt-12 sm:mt-20 ' : ''}grid md:grid-cols-3 gap-6 sm:gap-8`}>
           {serviziSpeciali.map((servizio, i) => {
