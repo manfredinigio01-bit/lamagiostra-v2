@@ -16,9 +16,10 @@ import ChiamaMenu from './components/ChiamaMenu';
 import Pagamenti from './components/Pagamenti';
 import Recensioni from './components/Recensioni';
 import CestiNataleHome from './components/CestiNataleHome';
-import MenuNataleHome from './components/MenuNataleHome';
+import MenuFesteHome from './components/MenuFesteHome';
+import { menuAttivi } from './data/menu-feste';
 import DoveSiamo from './components/DoveSiamo';
-import PopupNatale from './components/PopupNatale';
+import PopupFeste from './components/PopupFeste';
 import RaccontiPage from './components/RaccontiPage';
 import RaccontoPage from './components/RaccontoPage';
 import { RACCONTI } from './data/racconti';
@@ -316,7 +317,10 @@ function App({ initialPath }: { initialPath?: string } = {}) {
               </div>
             </section>
 
-            <MenuNataleHome language={language} onOpen={() => navigate('ricorrenze', 'menu-natale')} />
+            {/* Menù delle feste che si possono ordinare adesso (src/data/menu-feste.ts). */}
+            {menuAttivi().map((m) => (
+              <MenuFesteHome key={m.id} language={language} menu={m} onOpen={() => navigate('ricorrenze', `menu-${m.id}`)} />
+            ))}
 
             <CestiNataleHome language={language} onOpen={(sezione) => navigate('ricorrenze', sezione)} />
 
@@ -530,7 +534,7 @@ function App({ initialPath }: { initialPath?: string } = {}) {
       {page !== 'dove' && <DoveSiamo language={language} />}
       <Footer language={language} tagline={t.pioneering} onNavigate={navigate} />
       <BenvenutoQr language={language} />
-      {page !== 'ricorrenze' && <PopupNatale language={language} onOpen={() => navigate('ricorrenze', 'menu-natale')} />}
+      {page !== 'ricorrenze' && <PopupFeste language={language} onOpen={(m) => navigate('ricorrenze', `menu-${m.id}`)} />}
     </div>
   );
 }

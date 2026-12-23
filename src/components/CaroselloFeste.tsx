@@ -1,14 +1,14 @@
 import { useEffect, useRef, useState } from 'react';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
-import { MENU_NATALE, grafica } from '../data/menu-natale';
+import { grafica, type MenuFesta } from '../data/menu-feste';
 
 /**
- * Carosello delle grafiche del menù di Natale: si sfoglia con le frecce,
+ * Carosello delle grafiche di un menù delle feste: si sfoglia con le frecce,
  * con i pallini o scorrendo col dito (scorrimento nativo a "scatti").
  */
-export default function CaroselloNatale({ language }: { language: string }) {
+export default function CaroselloFeste({ language, menu }: { language: string; menu: MenuFesta }) {
   const it = language === 'it';
-  const slides = MENU_NATALE.grafiche;
+  const slides = menu.grafiche;
   const pistaRef = useRef<HTMLDivElement>(null);
   const [attiva, setAttiva] = useState(0);
 
@@ -30,43 +30,47 @@ export default function CaroselloNatale({ language }: { language: string }) {
   };
 
   const freccia =
-    'w-11 h-11 rounded-full bg-[#f4f0e9] text-[#1c4217] flex items-center justify-center hover:bg-white transition-colors focus-visible:outline-2 focus-visible:outline-[#c9a35b]';
+    'w-11 h-11 rounded-full bg-(--c) text-(--f) flex items-center justify-center hover:bg-white transition-colors focus-visible:outline-2 focus-visible:outline-(--a)';
 
   return (
     <div
       className="max-w-sm w-full mx-auto"
       role="region"
       aria-roledescription={it ? 'carosello' : 'carousel'}
-      aria-label={it ? 'Le grafiche del menù di Natale' : 'Christmas menu graphics'}
+      aria-label={it ? `Le grafiche del ${menu.nome.it.toLowerCase()}` : `${menu.nome.en} graphics`}
     >
-      <div className="relative">
-        <div
-          ref={pistaRef}
-          className="flex overflow-x-auto snap-x snap-mandatory rounded-xl ring-1 ring-white/20 shadow-2xl [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
-          tabIndex={0}
-          onKeyDown={(e) => {
-            if (e.key === 'ArrowRight') { e.preventDefault(); vai(attiva + 1); }
-            if (e.key === 'ArrowLeft') { e.preventDefault(); vai(attiva - 1); }
-          }}
-        >
-          {slides.map((g, i) => (
-            <img
-              key={g.file}
-              src={grafica(g.file, true)}
-              srcSet={`${grafica(g.file, true)} 480w, ${grafica(g.file)} 1080w`}
-              sizes="(min-width: 1024px) 384px, 90vw"
-              width={480}
-              height={600}
-              alt={g.alt}
-              loading="lazy"
-              decoding="async"
-              draggable={false}
-              aria-roledescription={it ? 'diapositiva' : 'slide'}
-              aria-label={`${i + 1} / ${slides.length}`}
-              className="w-full h-auto shrink-0 snap-center select-none"
-            />
-          ))}
-        </div>
+      <div
+        ref={pistaRef}
+        className="flex overflow-x-auto snap-x snap-mandatory rounded-xl ring-1 ring-white/20 shadow-2xl [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+        tabIndex={0}
+        onKeyDown={(e) => {
+          if (e.key === 'ArrowRight') {
+            e.preventDefault();
+            vai(attiva + 1);
+          }
+          if (e.key === 'ArrowLeft') {
+            e.preventDefault();
+            vai(attiva - 1);
+          }
+        }}
+      >
+        {slides.map((g, i) => (
+          <img
+            key={g.file}
+            src={grafica(menu, g.file, true)}
+            srcSet={`${grafica(menu, g.file, true)} 480w, ${grafica(menu, g.file)} 1080w`}
+            sizes="(min-width: 1024px) 384px, 90vw"
+            width={480}
+            height={600}
+            alt={g.alt}
+            loading="lazy"
+            decoding="async"
+            draggable={false}
+            aria-roledescription={it ? 'diapositiva' : 'slide'}
+            aria-label={`${i + 1} / ${slides.length}`}
+            className="w-full h-auto shrink-0 snap-center select-none"
+          />
+        ))}
       </div>
 
       <div className="flex items-center justify-center gap-1 mt-3">
@@ -82,7 +86,7 @@ export default function CaroselloNatale({ language }: { language: string }) {
             aria-current={i === attiva}
             className="w-8 h-8 flex items-center justify-center"
           >
-            <span className={`block h-2 rounded-full transition-all ${i === attiva ? 'w-6 bg-[#c9a35b]' : 'w-2 bg-white/50'}`} />
+            <span className={`block h-2 rounded-full transition-all ${i === attiva ? 'w-6 bg-(--a)' : 'w-2 bg-white/50'}`} />
           </button>
         ))}
         <button type="button" onClick={() => vai(attiva + 1)} className={freccia} aria-label={it ? 'Grafica successiva' : 'Next graphic'}>
