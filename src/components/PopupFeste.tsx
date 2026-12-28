@@ -59,7 +59,7 @@ export default function PopupFeste({ language, onOpen }: { language: string; onO
       }}
     >
       <style>{'@keyframes popupVelo{from{opacity:0}to{opacity:1}}@keyframes popupFeste{from{opacity:0;transform:translateY(16px) scale(.97)}to{opacity:1;transform:none}}'}</style>
-      <aside
+      <div
         role="dialog"
         aria-modal="true"
         aria-labelledby="popup-feste-titolo"
@@ -139,7 +139,7 @@ export default function PopupFeste({ language, onOpen }: { language: string; onO
             <span className="hidden sm:inline">{it ? 'Prenota su WhatsApp' : 'Book on WhatsApp'}</span>
           </a>
         </div>
-      </aside>
+      </div>
     </div>
   );
 }

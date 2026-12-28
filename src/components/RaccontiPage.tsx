@@ -97,7 +97,7 @@ export default function RaccontiPage({ language, onOpen }: Props) {
                   <p className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-emerald-700 mb-2">
                     <Icona className="w-4 h-4" aria-hidden="true" />
                     {it ? tipo.it : tipo.en}
-                    <span className="text-stone-400 normal-case tracking-normal font-normal">· {dataLeggibile(r.data, language)}</span>
+                    <span className="text-stone-500 normal-case tracking-normal font-normal">· {dataLeggibile(r.data, language)}</span>
                     {r.bozza && <span className="ml-auto bg-amber-100 text-amber-800 px-2 py-0.5 rounded normal-case tracking-normal">{it ? 'Bozza' : 'Draft'}</span>}
                   </p>
                   <h2 className="text-xl font-bold text-emerald-950 mb-2 group-hover:text-emerald-700 transition-colors">{txt(r.titolo, language)}</h2>
