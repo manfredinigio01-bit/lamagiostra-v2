@@ -3,6 +3,7 @@ import type { ReactNode } from 'react';
 import { APPLE_MAPS, GOOGLE_NAVIGATORE, INDICAZIONI, INDIRIZZO, type Mezzo } from '../data/come-arrivare';
 import { IS_PROVA } from '../lib/ambiente';
 import { COMPANY, whatsappLink } from '../lib/company';
+import AvvisoOrari from './AvvisoOrari';
 import Pagamenti from './Pagamenti';
 
 interface Props {
@@ -94,6 +95,7 @@ export default function ComeArrivarePage({ language }: Props) {
                 <dd className="text-right">{it ? 'Chiuso' : 'Closed'}</dd>
               </div>
             </dl>
+            <AvvisoOrari language={language} className="mb-6" />
             <div className="flex flex-col gap-3">
               <a
                 href={`tel:${COMPANY.mobile.tel}`}

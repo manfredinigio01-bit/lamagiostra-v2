@@ -2,6 +2,7 @@ import type { ReactNode } from 'react';
 import { Bike, Car, Clock, Footprints, MapPin, Navigation } from 'lucide-react';
 import { APPLE_MAPS, GOOGLE_NAVIGATORE, INDICAZIONI, type Mezzo } from '../data/come-arrivare';
 import { COMPANY } from '../lib/company';
+import AvvisoOrari from './AvvisoOrari';
 
 const ICONE: Record<Mezzo, ReactNode> = {
   auto: <Car className="w-5 h-5 text-emerald-700 shrink-0" aria-hidden="true" />,
@@ -70,6 +71,7 @@ export default function DoveSiamo({ language }: { language: string }) {
               <dd>{it ? 'Chiuso' : 'Closed'}</dd>
             </div>
           </dl>
+          <AvvisoOrari language={language} className="mt-4" />
         </div>
 
         <ul className="space-y-4">
