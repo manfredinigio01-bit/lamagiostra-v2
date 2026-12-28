@@ -8,7 +8,7 @@ interface Props {
 export default function PrivacyPolicyPage({ language }: Props) {
   const it = language === 'it';
   const mail = (
-    <a href={`mailto:${COMPANY.email}`} className="text-emerald-700 hover:underline">
+    <a href={`mailto:${COMPANY.email}`} className="text-emerald-700 underline">
       {COMPANY.email}
     </a>
   );
@@ -17,7 +17,7 @@ export default function PrivacyPolicyPage({ language }: Props) {
     <LegalLayout
       title={it ? 'Informativa sul trattamento dei dati personali' : 'Privacy Policy'}
       subtitle={it ? 'Ai sensi degli artt. 13–14 del Regolamento UE 2016/679 (GDPR)' : 'Pursuant to Arts. 13–14 of EU Regulation 2016/679 (GDPR)'}
-      updated={it ? 'Ultimo aggiornamento: ottobre 2026' : 'Last updated: October 2026'}
+      updated={it ? 'Ultimo aggiornamento: dicembre 2026' : 'Last updated: December 2026'}
     >
       <LegalSection title={it ? '1. Titolare del trattamento' : '1. Data Controller'}>
         <p>
@@ -31,7 +31,7 @@ export default function PrivacyPolicyPage({ language }: Props) {
           {it ? 'E-mail' : 'Email'}: {mail}
           <br />
           Tel.:{' '}
-          <a href={`tel:${COMPANY.mobile.tel}`} className="text-emerald-700 hover:underline">
+          <a href={`tel:${COMPANY.mobile.tel}`} className="text-emerald-700 underline">
             {COMPANY.mobile.display}
           </a>
         </p>
@@ -50,8 +50,8 @@ export default function PrivacyPolicyPage({ language }: Props) {
           <h3 className="font-semibold text-stone-800 mb-1">{it ? 'b) Dati che ci comunichi tu' : 'b) Data you give us'}</h3>
           <p>
             {it
-              ? 'Se ci scrivi o ci chiami (WhatsApp, telefono, e-mail) ci comunichi volontariamente dati come nome, numero di telefono, indirizzo e-mail e il contenuto del messaggio o dell\'ordine. Li usiamo solo per risponderti e gestire la tua richiesta. Il sito non contiene moduli di contatto: i messaggi passano dai canali che scegli tu.'
-              : 'If you write to or call us (WhatsApp, phone, email) you voluntarily give us data such as your name, phone number, email address and the content of your message or order. We use it only to reply and handle your request. The site has no contact form: messages go through the channels you choose.'}
+              ? 'Se ci scrivi o ci chiami (WhatsApp, telefono, e-mail) ci comunichi volontariamente dati come nome, numero di telefono, indirizzo e-mail e il contenuto del messaggio, dell\'ordine o della richiesta di preventivo. Li usiamo solo per risponderti e gestire la tua richiesta. Il sito non contiene moduli di contatto: i messaggi passano dai canali che scegli tu.'
+              : 'If you write to or call us (WhatsApp, phone, email) you voluntarily give us data such as your name, phone number, email address and the content of your message, order or quote request. We use it only to reply and handle your request. The site has no contact form: messages go through the channels you choose.'}
           </p>
         </div>
         <div>
@@ -98,23 +98,23 @@ export default function PrivacyPolicyPage({ language }: Props) {
       <LegalSection title={it ? '4. Con chi condividiamo i dati' : '4. Who we share data with'}>
         <p>
           {it
-            ? 'Non vendiamo i dati e non li usiamo per marketing o profilazione. Può trattarli, per nostro conto, il fornitore che ospita il sito, Cloudflare, Inc., responsabile del trattamento ai sensi dell\'art. 28 GDPR in base al proprio accordo sul trattamento dei dati. I menu e la cassetta mostrati nel sito sono letti dal server direttamente dalla nostra pagina Facebook: al tuo browser non arriva nessun contenuto di Meta e a Meta non viene inviato alcun tuo dato. Se scrivi su WhatsApp, il servizio è fornito da WhatsApp Ireland / Meta, che tratta i dati secondo la propria informativa. Per le informazioni dovute per legge i dati possono essere comunicati a consulenti e autorità competenti.'
-            : 'We do not sell data and do not use it for marketing or profiling. It may be processed on our behalf by the provider hosting the site, Cloudflare, Inc., acting as data processor under Art. 28 GDPR under its data processing agreement. The menus and Friday box shown on the site are read by the server directly from our Facebook page: no Meta content reaches your browser and none of your data is sent to Meta. If you write on WhatsApp, the service is provided by WhatsApp Ireland / Meta, which processes data under its own privacy notice. Data may be disclosed to advisers and competent authorities where required by law.'}
+            ? 'Non vendiamo i dati e non li usiamo per marketing o profilazione. Può trattarli, per nostro conto, il fornitore che ospita il sito, Cloudflare, Inc., responsabile del trattamento ai sensi dell\'art. 28 GDPR in base al proprio accordo sul trattamento dei dati. I preventivi per catering ed eventi, con i dati che ci lasci per prepararli (ad esempio nome e contatti), sono conservati in un archivio privato online su GitHub (GitHub, Inc., gruppo Microsoft). I menu e la cassetta mostrati nel sito sono letti dal server direttamente dalla nostra pagina Facebook: al tuo browser non arriva nessun contenuto di Meta e a Meta non viene inviato alcun tuo dato. Se scrivi su WhatsApp, il servizio è fornito da WhatsApp Ireland / Meta, che tratta i dati secondo la propria informativa. Per le informazioni dovute per legge i dati possono essere comunicati a consulenti e autorità competenti.'
+            : 'We do not sell data and do not use it for marketing or profiling. It may be processed on our behalf by the provider hosting the site, Cloudflare, Inc., acting as data processor under Art. 28 GDPR under its data processing agreement. Quotes for catering and events, with the details you give us to prepare them (such as name and contacts), are kept in a private online archive on GitHub (GitHub, Inc., part of Microsoft). The menus and Friday box shown on the site are read by the server directly from our Facebook page: no Meta content reaches your browser and none of your data is sent to Meta. If you write on WhatsApp, the service is provided by WhatsApp Ireland / Meta, which processes data under its own privacy notice. Data may be disclosed to advisers and competent authorities where required by law.'}
         </p>
       </LegalSection>
 
       <LegalSection title={it ? '5. Trasferimenti fuori dall\'Unione Europea' : '5. Transfers outside the EU'}>
         <p>
           {it
-            ? 'Cloudflare (e WhatsApp/Meta, se ci scrivi) può trattare dati anche fuori dallo Spazio Economico Europeo. In tal caso il trasferimento avviene con le garanzie previste dagli artt. 44–49 GDPR, ad esempio decisioni di adeguatezza o Clausole Contrattuali Standard della Commissione Europea.'
-            : 'Cloudflare (and WhatsApp/Meta, if you write to us) may also process data outside the European Economic Area. In that case the transfer relies on the safeguards provided by Arts. 44–49 GDPR, such as adequacy decisions or the European Commission\'s Standard Contractual Clauses.'}
+            ? 'Cloudflare, GitHub (per i preventivi) e WhatsApp/Meta (se ci scrivi) possono trattare dati anche fuori dallo Spazio Economico Europeo. In tal caso il trasferimento avviene con le garanzie previste dagli artt. 44–49 GDPR, ad esempio decisioni di adeguatezza o Clausole Contrattuali Standard della Commissione Europea.'
+            : 'Cloudflare, GitHub (for quotes) and WhatsApp/Meta (if you write to us) may also process data outside the European Economic Area. In that case the transfer relies on the safeguards provided by Arts. 44–49 GDPR, such as adequacy decisions or the European Commission\'s Standard Contractual Clauses.'}
         </p>
       </LegalSection>
 
       <LegalSection title={it ? '6. Per quanto tempo conserviamo i dati' : '6. Retention'}>
         <ul className="list-disc list-inside space-y-2">
           <li>{it ? 'Dati tecnici di navigazione: per il tempo stabilito dai fornitori di hosting, in genere breve, e solo per sicurezza e funzionamento.' : 'Technical browsing data: for the period set by the hosting providers, generally short, and only for security and operation.'}</li>
-          <li>{it ? 'Messaggi e ordini: per il tempo necessario a gestire la richiesta e poi per i termini previsti dalla legge (ad esempio 10 anni per i documenti contabili).' : 'Messages and orders: for as long as needed to handle the request and then for the periods required by law (e.g. 10 years for accounting records).'}</li>
+          <li>{it ? 'Messaggi, ordini e preventivi: per il tempo necessario a gestire la richiesta e poi per i termini previsti dalla legge (ad esempio 10 anni per i documenti contabili).' : 'Messages, orders and quotes: for as long as needed to handle the request and then for the periods required by law (e.g. 10 years for accounting records).'}</li>
           <li>{it ? 'Foto del personale: fino a revoca del consenso o alla fine del rapporto di lavoro o collaborazione.' : 'Staff photos: until consent is withdrawn or the working relationship ends.'}</li>
         </ul>
       </LegalSection>

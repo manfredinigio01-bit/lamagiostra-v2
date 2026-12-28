@@ -60,7 +60,7 @@ function Scheda({ member, language, apribile }: { member: StaffMember; language:
                 />
                 <div className="absolute inset-0 bg-linear-to-t from-emerald-950/60 via-transparent to-transparent" />
                 <div className="absolute bottom-0 left-0 right-0 p-5">
-                  <h3 className="text-white font-bold text-xl leading-tight drop-shadow-sm">{member.name}</h3>
+                  <h2 className="text-white font-bold text-xl leading-tight drop-shadow-sm">{member.name}</h2>
                   <p className="text-emerald-200 text-sm mt-0.5 drop-shadow-sm">{language === 'it' ? member.role : member.role_en}</p>
                   {apribile && (
                     <p className="mt-2 inline-flex items-center gap-1 text-white text-xs font-semibold drop-shadow-sm">

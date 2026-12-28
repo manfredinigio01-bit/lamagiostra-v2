@@ -1,6 +1,7 @@
 import { COMPANY, whatsappLink } from '../lib/company';
 
 const COMPANY_HAS_CHANNEL = Boolean(COMPANY.whatsappChannel);
+import AvvisoOrari from './AvvisoOrari';
 import InstagramPost from './InstagramPost';
 import CanaleWhatsApp from './CanaleWhatsApp';
 import AllergeniTabella from './AllergeniTabella';
@@ -185,6 +186,7 @@ export default function INostriClassiciPage({ language }: Props) {
             </div>
           )}
 
+          <AvvisoOrari language={language} soloCassetta className="mb-6" />
           <div id="questa-settimana" className="grid md:grid-cols-2 gap-6 mb-8 scroll-mt-24">
             <InstagramPost
               tipo="menu"

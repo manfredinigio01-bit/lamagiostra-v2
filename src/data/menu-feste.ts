@@ -76,7 +76,7 @@ const CAPODANNO_2026: MenuFesta = {
   prezzoMenu: 51,
   prezzoDueMenu: 86.7,
   scontoDueMenu: 15,
-  colori: { fondo: '#142038', accento: '#c9a45c', accentoTesto: '#8a6a2c', chiaro: '#f6f1e7' },
+  colori: { fondo: '#142038', accento: '#c9a45c', accentoTesto: '#7d5f26', chiaro: '#f6f1e7' },
   cartella: 'capodanno',
   grafiche: [
     { file: 'menu-copertina', alt: 'Menù di Capodanno – Brindiamo in bottega: ordini entro martedì 29 dicembre, ritiro il 31 dicembre 10.30–14.30' },
@@ -131,7 +131,7 @@ const NATALE_2026: MenuFesta = {
   prezzoMenu: 58,
   prezzoDueMenu: 98.6,
   scontoDueMenu: 15,
-  colori: { fondo: '#1c4217', accento: '#c9a35b', accentoTesto: '#8a6a2c', chiaro: '#f4f0e9' },
+  colori: { fondo: '#1c4217', accento: '#c9a35b', accentoTesto: '#7d5f26', chiaro: '#f4f0e9' },
   cartella: 'natale',
   grafiche: [
     { file: 'menu-copertina', alt: "Menù di Natale – Sapori sotto l'albero: ordini entro il 19 dicembre, ritiro il 24 dicembre 10.30–14.30" },

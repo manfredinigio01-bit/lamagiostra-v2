@@ -26,6 +26,7 @@ import { RACCONTI } from './data/racconti';
 import MagiostraPage from './components/MagiostraPage';
 import ComeArrivarePage from './components/ComeArrivarePage';
 import { fornitori, staff } from './data/team';
+import AvvisoOrari from './components/AvvisoOrari';
 import BannerProva from './components/BannerProva';
 import BenvenutoQr from './components/BenvenutoQr';
 import { COMPANY, whatsappLink } from './lib/company';
@@ -289,6 +290,7 @@ function App({ initialPath }: { initialPath?: string } = {}) {
 
             <section aria-label={language === 'it' ? 'Informazioni utili' : 'Useful information'} className="bg-emerald-900 text-emerald-50">
               <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 grid sm:grid-cols-3 gap-5 sm:gap-8">
+                <AvvisoOrari language={language} className="sm:col-span-3" />
                 <div className="flex items-start gap-3">
                   <MapPin className="w-5 h-5 mt-1 text-emerald-300 shrink-0" />
                   <a href={COMPANY.mapsUrl} target="_blank" rel="noopener noreferrer" className="hover:text-white">
@@ -311,7 +313,7 @@ function App({ initialPath }: { initialPath?: string } = {}) {
                     <span className="block font-semibold text-white">
                       {language === 'it' ? 'Pranzo in bottega' : 'Lunch in store'}
                     </span>
-                    {language === 'it' ? 'Martedì – Sabato · 12:00–14:00' : 'Tue – Sat · 12:00–14:00'}
+                    {language === 'it' ? 'Martedì – Sabato · 11:30–14:30' : 'Tue – Sat · 11:30–14:30'}
                   </div>
                 </div>
               </div>
@@ -377,7 +379,7 @@ function App({ initialPath }: { initialPath?: string } = {}) {
                     <div className="absolute inset-0 bg-linear-to-t from-emerald-950/80 via-emerald-950/40 to-emerald-950/20" />
                     <div className="absolute inset-0 flex flex-col items-center justify-center text-center px-4 sm:px-8">
                       <p className="text-emerald-200 text-xs sm:text-sm font-semibold tracking-widest uppercase mb-2">
-                        {language === 'it' ? 'Martedì – Sabato · 12:00–14:00' : 'Tue – Sat · 12:00–14:00'}
+                        {language === 'it' ? 'Martedì – Sabato · 11:30–14:30' : 'Tue – Sat · 11:30–14:30'}
                       </p>
                       <p className="font-display text-white font-bold text-2xl sm:text-3xl leading-tight drop-shadow-sm mb-2">
                         {language === 'it' ? 'Fermati a pranzare da noi!' : 'Stay for lunch with us!'}
