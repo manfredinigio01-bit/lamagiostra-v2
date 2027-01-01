@@ -1,8 +1,8 @@
 /** Avvisi vicino agli orari. Ognuno sparisce da solo dopo il giorno "fino". Per un avviso nuovo: cambiare testo e data qui. */
 const ORARI = {
   fino: '2027-01-06',
-  it: { titolo: 'Orari delle feste', testo: 'giovedì 31 dicembre solo la mattina, 9:30–14:30. Chiusi venerdì 1, sabato 2 e mercoledì 6 gennaio.' },
-  en: { titolo: 'Holiday hours', testo: 'Thursday 31 December morning only, 9:30–14:30. Closed on Friday 1, Saturday 2 and Wednesday 6 January.' },
+  it: { titolo: 'Orari delle feste', testo: 'chiusi da venerdì 1 a mercoledì 6 gennaio. Riapriamo giovedì 7 gennaio.' },
+  en: { titolo: 'Holiday hours', testo: 'closed from Friday 1 to Wednesday 6 January. We reopen on Thursday 7 January.' },
 };
 const CASSETTA = {
   fino: '2027-01-13',
